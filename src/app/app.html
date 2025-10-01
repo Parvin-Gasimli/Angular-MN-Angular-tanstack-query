@@ -1,0 +1,38 @@
+<div class="container mx-auto">
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      @if (query.isPending()) {
+      <div class="loading">Loading...</div>
+      } @if (query.isError()) {
+      <div class="error">Error: {{ query.error().message || 'An error occurred' }}</div>
+      } @if (query.isSuccess()) {
+      <div class="success">
+        <h3>Todos:</h3>
+        <ul>
+          @for (todo of query.data()||[]; track todo.id) {
+          <li>{{ todo.title }} - {{ todo.completed ? 'Completed' : 'Pending' }}</li>
+          }
+        </ul>
+      </div>
+      } @if (query.isSuccess() && !query.data()) {
+      <div class="no-data">No todos found.</div>
+      }
+    </div>
+    <div>
+      @if (albumsQuery.isPending()) {
+      <div class="loading">Loading...</div>
+      } @if (albumsQuery.isError()) {
+      <div class="error">Error: {{ albumsQuery.error().message || 'An error occurred' }}</div>
+      } @if (albumsQuery.isSuccess()) {
+      <div class="success">
+        <h3>Albums:</h3>
+        <ul>
+          @for (album of albumsQuery.data()||[]; track album.id) {
+          <li>{{ album.title }}</li>
+          }
+        </ul>
+      </div>
+      }
+    </div>
+  </div>
+</div>
